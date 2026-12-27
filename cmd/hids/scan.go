@@ -23,6 +23,7 @@ func runScan(paths []string) error {
 		return fmt.Errorf("load: %w", err)
 	}
 	seen := make(map[string]bool)
+	found := 0
 	for _, rec := range paths {
 		currRecs, err := scanner.Walk(rec)
 		if err != nil {
@@ -39,11 +40,16 @@ func runScan(paths []string) error {
 			change := differ.Diff(baseRec, &currRec)
 			if change != nil {
 				fmt.Println(change.Type, change.Path)
+				found++
 			}
 		}
 	}
 	for _, change := range findDeleted(b, paths, seen) {
 		fmt.Println(change.Type, change.Path)
+		found++
+	}
+	if found == 0 {
+		fmt.Println("no changes found")
 	}
 	return nil
 }

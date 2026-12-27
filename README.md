@@ -67,7 +67,7 @@ chmod 600 /tmp/lab/b.txt
 # created /tmp/lab/c.txt
 ```
  
-A scan with no differences prints nothing.
+A scan with no differences prints `no changes found`.
  
 ## How it works
  
